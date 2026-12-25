@@ -2,6 +2,7 @@ package com.courtlog.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.print.PrintAttributes;
@@ -81,7 +82,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        int bg = Color.parseColor("#0A0F1A");
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        getWindow().getDecorView().setBackgroundColor(bg);
         webView = new WebView(this);
+        webView.setBackgroundColor(bg);
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();

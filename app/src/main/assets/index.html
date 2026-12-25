@@ -2,363 +2,385 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f1a" />
   <title>CourtLog — Basketball Referee Game Tracker &amp; Analytics</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --accent-soft: #fff7ed;
-      --cc: #3b82f6;
-      --cc-bg: #dbeafe;
-      --cc-text: #1e40af;
-      --u1: #22c55e;
-      --u1-bg: #dcfce7;
-      --u1-text: #166534;
-      --u2: #a855f7;
-      --u2-bg: #f3e8ff;
-      --u2-text: #6b21a8;
-      --away: #0284c7;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --warn: #d97706;
-      --warn-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --bg: #0a0f1a;
+      --bg-2: #0d1424;
+      --card: #111a2c;
+      --card-2: #0c1424;
+      --surface: #111a2c;
+      --surface-alt: #0c1424;
+      --text: #eef2f9;
+      --muted: #8b9ab3;
+      --border: #1e2a42;
+      --border-2: #2a3a58;
+      --accent: #ff7a2f;
+      --accent-2: #ffb347;
+      --accent-hover: #ff8f4d;
+      --accent-soft: rgba(255, 122, 47, 0.12);
+      --cc: #60a5fa;
+      --cc-bg: rgba(96, 165, 250, 0.15);
+      --cc-text: #93c5fd;
+      --u1: #34d399;
+      --u1-bg: rgba(52, 211, 153, 0.14);
+      --u1-text: #6ee7b7;
+      --u2: #c084fc;
+      --u2-bg: rgba(192, 132, 252, 0.15);
+      --u2-text: #d8b4fe;
+      --away: #38bdf8;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.13);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.13);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.13);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --nav-h: 66px;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { color-scheme: dark; }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(1100px 520px at 85% -10%, rgba(255, 122, 47, 0.13), transparent 60%),
+        radial-gradient(900px 480px at -10% 10%, rgba(59, 130, 246, 0.10), transparent 55%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      padding: 1rem 1.25rem;
-      border-bottom: 3px solid var(--accent);
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ---------- Header ---------- */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
+      background: rgba(10, 15, 26, 0.86);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
     }
 
     .header-inner {
-      max-width: 1260px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 0.6rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.4rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
 
     .brand-icon {
       width: 40px;
       height: 40px;
-      border-radius: 50%;
-      background: var(--accent);
+      border-radius: 13px;
+      background: linear-gradient(145deg, var(--accent), #e2530f);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
       flex-shrink: 0;
-      margin-right: 0.75rem;
+      box-shadow: 0 6px 18px rgba(255, 122, 47, 0.35);
     }
+    .brand-icon svg { width: 24px; height: 24px; }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.2rem;
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+    .brand p { margin: 0; font-size: 0.72rem; color: var(--muted); }
+
+    .header-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .pill-field {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.3rem 0.2rem 0.75rem;
+    }
+    .pill-field > span {
+      font-size: 0.68rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .pill-field select,
+    .pill-field input {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.25rem 0.4rem;
+      min-height: 32px;
+      width: auto;
+      max-width: 180px;
+    }
+    .pill-field input { width: 150px; }
+    .pill-field select option { background: #111a2c; color: var(--text); }
+    .pill-field:focus-within { border-color: var(--accent); }
+
+    /* ---------- Layout ---------- */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 0.85rem calc(var(--nav-h) + 2.2rem + env(safe-area-inset-bottom));
     }
 
-    .brand p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: #94a3b8;
+    .view { display: none; }
+    .view.active { display: flex; flex-direction: column; gap: 0.9rem; animation: fadeUp 0.22s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
     }
 
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.6rem; padding: 0.15rem 0.15rem 0; }
+    .section-title { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
+    .sub-meta { font-size: 0.77rem; color: var(--muted); font-weight: 400; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 1.1rem 1.15rem 1.05rem;
+      background: linear-gradient(135deg, #1b2440 0%, #101827 55%, #1c1322 100%);
+      border: 1px solid rgba(255, 138, 76, 0.28);
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -60px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 47, 0.38), transparent 68%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: -78px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+    }
+    .hero-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .profile-box {
-      display: flex;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.65);
-      padding: 0.4rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      margin-right: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #ffb98a;
       margin-bottom: 0.3rem;
     }
-
-    .profile-box label {
-      font-size: 0.78rem;
-      color: #cbd5e1;
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffd7bd;
+      background: rgba(255, 122, 47, 0.16);
+      border: 1px solid rgba(255, 122, 47, 0.32);
+      border-radius: 999px;
+      padding: 0.22rem 0.6rem;
       white-space: nowrap;
-      margin: 0 0.45rem 0 0;
     }
+    .hero-main { position: relative; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.15rem; }
+    .hero-number { font-size: 3.1rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .hero-meta { font-size: 0.82rem; color: #b6c3da; font-weight: 600; }
+    .mech-bar { position: relative; display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #1a2438; margin-top: 0.8rem; max-width: 320px; }
+    .mech-bar > span { height: 100%; transition: width 0.4s ease; }
+    .mech-3 { background: linear-gradient(90deg, #c084fc, #8b5cf6); }
+    .mech-2 { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+    .mech-legend { position: relative; display: flex; gap: 0.9rem; margin-top: 0.45rem; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .mech-legend span { display: inline-flex; align-items: center; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; flex-shrink: 0; }
+    .dot-3 { background: #a78bfa; }
+    .dot-2 { background: #38bdf8; }
 
-    .profile-box input,
-    .profile-box select {
-      background: #0f172a;
-      border: 1px solid #475569;
-      color: #fff;
-      padding: 0.32rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      width: auto;
-    }
-
-    .profile-box input { width: 155px; }
-
-    main {
-      max-width: 1260px;
-      margin: 1.25rem auto;
-      padding: 0 0.85rem 3.5rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-gap: 1.15rem;
-      gap: 1.15rem;
-    }
-
+    /* ---------- Stat cards ---------- */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      grid-gap: 0.8rem;
-      gap: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
     }
 
     .stat-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, #131d31, #0f1728);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.05rem;
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 0.8rem 0.85rem;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
-
-    .stat-card::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--border);
-    }
-    .stat-card.accent-bar::after { background: var(--accent); }
-    .stat-card.cc-bar::after { background: var(--cc); }
-    .stat-card.u1-bar::after { background: var(--u1); }
-    .stat-card.u2-bar::after { background: var(--u2); }
-    .stat-card.fee-bar::after { background: var(--success); }
-
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 1.6rem;
+    .stat-card[data-role-jump] { cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .stat-card[data-role-jump]:hover { border-color: var(--c); transform: translateY(-1px); }
+    .stat-top { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem; }
+    .stat-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
       font-weight: 800;
-      margin-top: 0.2rem;
+      letter-spacing: 0.02em;
+      color: var(--c, var(--accent));
+      background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent);
+      flex-shrink: 0;
+    }
+    .stat-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       line-height: 1.2;
     }
+    .stat-value { font-size: 1.6rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
 
-    .stat-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
+    /* ---------- Cards ---------- */
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, #121b2e, #0f1728);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.15rem;
-      box-shadow: var(--shadow);
+      padding: 1rem;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
     }
-
     .card-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
     }
+    .card-title { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; }
 
-    .card-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
+    /* ---------- Insights ---------- */
     .insights-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      grid-gap: 0.75rem;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
     }
-
     .insight-pill {
-      background: var(--surface-alt);
+      background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      padding: 0.7rem 0.75rem;
       display: flex;
       align-items: flex-start;
+      transition: border-color 0.15s ease;
     }
-
     .insight-pill.clickable { cursor: pointer; }
-
+    .insight-pill.clickable:hover { border-color: rgba(255, 122, 47, 0.5); }
     .insight-icon {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--accent-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
-      margin-right: 0.65rem;
+      margin-right: 0.6rem;
     }
+    .insight-kicker { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .insight-main { font-size: 0.88rem; font-weight: 700; color: var(--text); line-height: 1.25; margin-top: 0.1rem; overflow-wrap: anywhere; }
+    .insight-detail { font-size: 0.73rem; color: var(--muted); margin-top: 0.1rem; }
 
-    .insight-kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .insight-main {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      margin-top: 0.1rem;
-    }
-
-    .insight-detail {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
+    /* ---------- Charts ---------- */
     .analytics-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-gap: 1rem;
-      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.75rem;
     }
-
     .chart-box {
-      background: var(--surface-alt);
+      background: rgba(11, 19, 34, 0.75);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.95rem;
+      border-radius: 14px;
+      padding: 0.85rem;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
-
-    .chart-box > * + * { margin-top: 0.7rem; }
-
+    .chart-box > * + * { margin-top: 0.65rem; }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
     .span-6 { grid-column: span 6; }
-
     @media (max-width: 960px) {
       .span-7, .span-5, .span-6 { grid-column: span 12; }
     }
-
-    .chart-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .chart-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0;
-    }
-
-    .chart-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .chart-title { font-size: 0.86rem; font-weight: 700; color: var(--text); margin: 0; }
+    .chart-sub { font-size: 0.72rem; color: var(--muted); }
     .seg-control {
       display: inline-flex;
-      background: #e2e8f0;
+      background: #0b1322;
+      border: 1px solid var(--border);
       padding: 2px;
-      border-radius: 7px;
-      margin-top: 0.25rem;
+      border-radius: 9px;
     }
-
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.25rem 0.6rem;
-      border-radius: 5px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 7px;
       cursor: pointer;
+      min-height: 30px;
     }
-    .seg-btn.active {
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
+    .seg-btn.active { background: #24314f; color: #fff; }
 
     .svg-wrap { width: 100%; overflow-x: auto; }
-    .svg-chart { width: 100%; height: auto; display: block; }
+    .svg-chart { width: 100%; height: auto; display: block; min-width: 0; }
     .chart-bar-interactive { cursor: pointer; }
 
-    .donut-layout {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .donut-wrap {
-      position: relative;
-      width: 140px;
-      height: 140px;
-      flex-shrink: 0;
-      margin-right: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
+    .donut-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+    .donut-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+    .donut-wrap svg { width: 132px; height: 132px; display: block; }
     .donut-center {
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 0;
@@ -368,156 +390,96 @@
       justify-content: center;
       pointer-events: none;
     }
-
-    .donut-center strong { font-size: 1.35rem; line-height: 1.1; }
-    .donut-center span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-
-    .donut-legend {
-      flex: 1;
-      min-width: 170px;
-      display: flex;
-      flex-direction: column;
-    }
-
+    .donut-center strong { font-size: 1.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .donut-center span { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; }
+    .donut-legend { flex: 1; min-width: 165px; display: flex; flex-direction: column; }
     .legend-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.81rem;
-      padding: 0.25rem 0.45rem;
-      border-radius: 6px;
+      gap: 0.5rem;
+      font-size: 0.79rem;
+      padding: 0.32rem 0.45rem;
+      border-radius: 8px;
       cursor: pointer;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.15rem;
     }
-    .legend-row:hover { background: #e2e8f0; }
-    .legend-row.active { background: var(--accent-soft); outline: 1px solid #fdba74; }
-
-    .legend-left { display: flex; align-items: center; font-weight: 600; }
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-right: 0.45rem;
-    }
-    .legend-right { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+    .legend-row:hover { background: rgba(148, 163, 184, 0.09); }
+    .legend-row.active { background: var(--accent-soft); outline: 1px solid rgba(255, 122, 47, 0.45); }
+    .legend-left { display: flex; align-items: center; font-weight: 600; min-width: 0; }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-right: 0.45rem; }
+    .legend-right { color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
 
     .hbar-list { display: flex; flex-direction: column; }
-    .hbar-item {
-      cursor: pointer;
-      padding: 0.3rem 0.45rem;
-      border-radius: 7px;
-      margin-bottom: 0.4rem;
-    }
-    .hbar-item:hover { background: #e2e8f0; }
-    .hbar-item.active { background: var(--accent-soft); outline: 1px solid #fdba74; }
-
-    .hbar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.81rem;
-      margin-bottom: 0.22rem;
-    }
-    .hbar-name { font-weight: 600; margin-right: 0.5rem; }
-    .hbar-val { font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
-
-    .hbar-track {
-      height: 9px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      overflow: hidden;
-      display: flex;
-    }
+    .hbar-item { cursor: pointer; padding: 0.38rem 0.45rem; border-radius: 9px; margin-bottom: 0.2rem; }
+    .hbar-item:hover { background: rgba(148, 163, 184, 0.08); }
+    .hbar-item.active { background: var(--accent-soft); outline: 1px solid rgba(255, 122, 47, 0.45); }
+    .hbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.79rem; margin-bottom: 0.25rem; }
+    .hbar-name { font-weight: 600; margin-right: 0.5rem; overflow-wrap: anywhere; }
+    .hbar-val { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .hbar-track { height: 8px; border-radius: 999px; background: #1a2438; overflow: hidden; display: flex; }
     .hbar-seg { height: 100%; }
 
     .weekday-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      grid-gap: 0.45rem;
-      gap: 0.45rem;
+      gap: 0.4rem;
       align-items: end;
-      height: 135px;
-      padding-top: 1.25rem;
+      height: 140px;
+      padding-top: 1.1rem;
     }
+    .weekday-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .weekday-count { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-bottom: 0.2rem; font-variant-numeric: tabular-nums; }
+    .weekday-bar-wrap { width: 100%; max-width: 34px; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+    .weekday-bar { width: 100%; border-radius: 7px 7px 3px 3px; background: #334155; min-height: 4px; transition: height 0.3s ease; }
+    .weekday-bar.peak { background: linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow: 0 0 16px rgba(255, 122, 47, 0.35); }
+    .weekday-bar.zero { background: #1a2438; height: 4px !important; }
+    .weekday-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-top: 0.3rem; }
 
-    .weekday-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .weekday-count { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
-    .weekday-bar-wrap {
-      width: 100%;
-      max-width: 34px;
-      flex: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .weekday-bar {
-      width: 100%;
-      border-radius: 6px 6px 3px 3px;
-      background: #94a3b8;
-      min-height: 4px;
-    }
-    .weekday-bar.peak { background: var(--accent); }
-    .weekday-bar.zero { background: #e2e8f0; height: 4px !important; }
-    .weekday-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 0.25rem; }
-
-    .mini-legend {
-      display: flex;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .mini-legend > span {
-      display: inline-flex;
-      align-items: center;
-      margin-right: 0.75rem;
-    }
+    .mini-legend { display: flex; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted); gap: 0.15rem 0.75rem; }
+    .mini-legend > span { display: inline-flex; align-items: center; }
 
     #chartTooltip {
       position: fixed;
       pointer-events: none;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      background: #060b15;
+      color: #eef2f9;
+      border: 1px solid var(--border-2);
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       z-index: 100;
-      max-width: 240px;
+      max-width: 250px;
       opacity: 0;
+      transition: opacity 0.1s ease;
     }
 
+    /* ---------- Form ---------- */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-gap: 0.85rem;
-      gap: 0.85rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.75rem;
     }
-
-    .field { display: flex; flex-direction: column; }
+    .field { display: flex; flex-direction: column; min-width: 0; }
     .field > label, .field > .label-row { margin-bottom: 0.3rem; }
 
     .col-2 { grid-column: span 2; }
     .col-3 { grid-column: span 3; }
     .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
     .col-12 { grid-column: span 12; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .col-2, .col-3, .col-4 { grid-column: span 6; }
     }
-    @media (max-width: 600px) {
-      .col-2, .col-3, .col-4 { grid-column: span 12; }
+    @media (max-width: 560px) {
+      .col-2, .col-3, .col-4, .col-6 { grid-column: span 12; }
     }
 
-    label { font-size: 0.8rem; font-weight: 600; color: #334155; }
+    label { font-size: 0.76rem; font-weight: 700; color: #b6c3da; letter-spacing: 0.01em; }
+    label .opt { font-weight: 500; color: var(--muted); }
 
     input[type="text"],
     input[type="date"],
@@ -526,512 +488,832 @@
     select,
     textarea {
       width: 100%;
-      padding: 0.52rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      background: #fff;
+      padding: 0.58rem 0.7rem;
+      border: 1px solid var(--border-2);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #0b1322;
       color: var(--text);
+      min-height: 44px;
     }
+    textarea { min-height: 76px; resize: vertical; }
+    ::placeholder { color: #5f6f89; }
+    select option { background: #111a2c; color: var(--text); }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+      box-shadow: 0 0 0 3px rgba(255, 122, 47, 0.16);
+      background: #0d1628;
     }
 
-    .label-row {
-      display: flex;
-      justify-content: space-between;
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .quick-me {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffb98a;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 122, 47, 0.35);
+      border-radius: 999px;
+      padding: 0.16rem 0.55rem;
+      cursor: pointer;
+      min-height: 26px;
+      display: inline-flex;
       align-items: center;
     }
-
-    .quick-me {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #fed7aa;
-      border-radius: 5px;
-      padding: 0.1rem 0.4rem;
-      cursor: pointer;
-    }
+    .quick-me:hover { background: rgba(255, 122, 47, 0.22); }
 
     .extras-toggle {
       display: inline-flex;
       align-items: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: none;
-      border: none;
-      padding: 0.25rem 0;
+      font-size: 0.8rem;
+      color: #ffb98a;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 122, 47, 0.3);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      min-height: 36px;
     }
-
     .extras-box {
-      background: var(--surface-alt);
-      border: 1px dashed var(--border);
-      border-radius: 9px;
-      padding: 0.9rem;
+      background: rgba(11, 19, 34, 0.7);
+      border: 1px dashed var(--border-2);
+      border-radius: 14px;
+      padding: 0.85rem;
     }
+    .form-section-label {
+      grid-column: span 12;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .form-section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    .score-pair { display: flex; align-items: center; }
-    .score-pair span { color: var(--muted); font-weight: 700; margin: 0 0.35rem; }
+    .score-pair { display: flex; align-items: center; gap: 0.35rem; }
+    .score-pair span { color: var(--muted); font-weight: 800; }
+    .score-pair input { text-align: center; }
 
     .checkbox-inline {
       display: flex;
       align-items: center;
-      padding-top: 1.45rem;
+      gap: 0.5rem;
+      padding-top: 1.55rem;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      min-height: 44px;
     }
-    .checkbox-inline input { width: 16px; height: 16px; margin-right: 0.45rem; }
+    .checkbox-inline input { margin: 0; }
 
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 0.25rem;
-    }
-    .form-actions > button { margin-right: 0.5rem; margin-bottom: 0.35rem; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
 
+    /* ---------- Buttons ---------- */
     button, .btn-file {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.52rem 0.95rem;
-      border-radius: 7px;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      font-family: inherit;
+      min-height: 44px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      user-select: none;
     }
+    button:active, .btn-file:active { transform: scale(0.985); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
-    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-    .btn-sm { padding: 0.3rem 0.58rem; font-size: 0.77rem; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e85d12);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 122, 47, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-secondary { background: #17223a; color: var(--text); border-color: var(--border-2); }
+    .btn-secondary:hover { background: #1d2b47; border-color: #3a4d72; }
+    .btn-warn { background: var(--warn-soft); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .btn-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.2); }
+    .btn-sm { padding: 0.34rem 0.65rem; font-size: 0.78rem; min-height: 36px; border-radius: 10px; }
+    .btn-lg { padding: 0.7rem 1.15rem; font-size: 0.95rem; min-height: 48px; }
+    .btn-block { width: 100%; }
 
-    .active-pills { display: flex; flex-wrap: wrap; margin-top: 0.45rem; }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: #17223a;
+      border: 1px solid var(--border-2);
+      color: #b6c3da;
+      flex-shrink: 0;
+    }
+    .btn-icon svg { width: 17px; height: 17px; }
+    .btn-icon:hover { color: #fff; border-color: #3a4d72; background: #1d2b47; }
+    .btn-icon.danger:hover { color: #fca5a5; border-color: rgba(248, 113, 113, 0.5); background: var(--danger-soft); }
+    .btn-icon.edit:hover { color: #ffb98a; border-color: rgba(255, 122, 47, 0.5); background: var(--accent-soft); }
+
+    /* ---------- Filters + game log ---------- */
+    .active-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .active-filter-pill {
       display: inline-flex;
       align-items: center;
       background: var(--accent-soft);
-      color: var(--accent-hover);
-      border: 1px solid #fed7aa;
+      color: #ffc09a;
+      border: 1px solid rgba(255, 122, 47, 0.38);
       border-radius: 999px;
-      padding: 0.15rem 0.6rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-right: 0.4rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .toolbar { margin-bottom: 0.9rem; }
-    .filters { display: flex; flex-wrap: wrap; }
-    .filters > * { margin-right: 0.5rem; margin-bottom: 0.5rem; }
-    .filters input { max-width: 240px; }
-    .filters select { max-width: 165px; }
-
-    .data-actions { display: flex; flex-wrap: wrap; margin-top: 0.35rem; }
-    .data-actions > * { margin-right: 0.4rem; margin-bottom: 0.35rem; }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.89rem;
-      min-width: 820px;
-    }
-
-    th {
-      text-align: left;
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.72rem 0.85rem;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 0.78rem 0.85rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .badge {
-      display: inline-block;
-      padding: 0.16rem 0.5rem;
-      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
       font-size: 0.74rem;
-      font-weight: 600;
-      white-space: nowrap;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
     }
 
-    .badge-cat { background: var(--accent-soft); color: var(--accent-hover); border: 1px solid #fed7aa; }
-    .badge-mech { background: #f1f5f9; color: #475569; border: 1px solid var(--border); margin-left: 0.25rem; }
-    .badge-paid { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
-    .badge-unpaid { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .search-wrap { position: relative; margin-bottom: 0.6rem; }
+    .search-wrap svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap input { padding-left: 2.35rem; }
 
-    .crew-list { display: flex; flex-wrap: wrap; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .filters select { flex: 1 1 140px; max-width: 210px; font-size: 0.84rem; }
+    .filters .btn-secondary { flex: 0 0 auto; align-self: center; }
+    @media (max-width: 560px) {
+      .filters select { flex: 1 1 calc(50% - 0.45rem); max-width: none; }
+    }
+
+    .games-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .game-card {
+      display: flex;
+      gap: 0.8rem;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #131d31, #0f1728);
+      transition: border-color 0.15s ease;
+    }
+    .game-card:hover { border-color: var(--border-2); }
+
+    .game-date {
+      flex-shrink: 0;
+      width: 50px;
+      border-radius: 12px;
+      background: #0b1322;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0;
+      height: fit-content;
+    }
+    .gday { font-size: 1.22rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .gmon { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.07em; }
+    .gyear { font-size: 0.58rem; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
+
+    .game-main { flex: 1; min-width: 0; }
+    .game-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.35rem; }
+    .game-time { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .score-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+      background: #1c2942;
+      border: 1px solid var(--border-2);
+      border-radius: 8px;
+      padding: 0.08rem 0.45rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .teams { font-weight: 700; font-size: 0.96rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .vs-muted { color: var(--muted); font-weight: 500; font-size: 0.78rem; margin: 0 0.3rem; }
+    .crew-list { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
     .crew-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.79rem;
-      margin-right: 0.35rem;
-      margin-bottom: 0.25rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
     }
-
-    .role-tag { font-weight: 800; font-size: 0.69rem; margin-right: 0.3rem; }
+    .role-tag { font-weight: 800; font-size: 0.64rem; margin-right: 0.3rem; opacity: 0.85; letter-spacing: 0.03em; }
     .crew-cc { background: var(--cc-bg); color: var(--cc-text); }
     .crew-u1 { background: var(--u1-bg); color: var(--u1-text); }
     .crew-u2 { background: var(--u2-bg); color: var(--u2-text); }
-    .crew-me { outline: 2px solid #0f172a; font-weight: 700; }
+    .crew-me { box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 800; }
 
-    .teams-cell { font-weight: 600; }
-    .vs-muted { color: var(--muted); font-weight: 400; margin: 0 0.25rem; }
-    .sub-meta { font-size: 0.76rem; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+    .game-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.55rem; margin-top: 0.55rem; }
+    .meta-text { font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; }
+    .notes-line { font-size: 0.74rem; color: var(--muted); margin-top: 0.35rem; overflow-wrap: anywhere; }
 
-    .row-actions { display: flex; flex-wrap: wrap; }
-    .row-actions > button { margin-right: 0.3rem; margin-bottom: 0.25rem; }
+    .game-actions { display: flex; flex-direction: column; gap: 0.35rem; flex-shrink: 0; }
+    @media (max-width: 560px) {
+      .game-card { flex-wrap: wrap; }
+      .game-actions { flex-direction: row; width: 100%; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+    }
 
-    .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .badge-cat { background: var(--accent-soft); color: #ffb98a; border: 1px solid rgba(255, 122, 47, 0.3); }
+    .badge-mech { background: #18233a; color: #a9b8d0; border: 1px solid var(--border-2); }
+    .badge-paid { background: var(--success-soft); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); cursor: pointer; min-height: 26px; }
+    .badge-unpaid { background: var(--warn-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.38); cursor: pointer; min-height: 26px; }
+    .badge-paid:hover, .badge-unpaid:hover { filter: brightness(1.15); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.2rem 1rem 2rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 122, 47, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .empty-title { color: var(--text); font-weight: 800; font-size: 1rem; }
+    .empty-text { font-size: 0.82rem; max-width: 320px; }
+    .empty-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+
+    /* ---------- Data tools ---------- */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.7rem;
+    }
+    .tool-card {
+      background: linear-gradient(180deg, #121b2e, #0f1728);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+    .tool-card.danger { border-color: rgba(248, 113, 113, 0.25); }
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      margin-bottom: 0.1rem;
+    }
+    .tool-card.danger .tool-icon { background: var(--danger-soft); }
+    .tool-title { font-weight: 800; font-size: 0.92rem; }
+    .tool-text { margin: 0; font-size: 0.77rem; color: var(--muted); flex: 1; }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.35rem; }
+    .btn-file { position: relative; overflow: hidden; }
+
+    /* ---------- Bottom nav ---------- */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(500px, calc(100% - 24px));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      background: rgba(13, 20, 35, 0.92);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-2);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0.45rem 0.2rem;
+      border-radius: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      min-height: 52px;
+    }
+    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn:hover { color: #cbd5e1; }
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(255, 122, 47, 0.24), rgba(255, 122, 47, 0.08));
+      box-shadow: inset 0 0 0 1px rgba(255, 122, 47, 0.35);
+    }
+    .nav-btn.active svg { color: var(--accent-2); }
+    .nav-btn.add-btn.active { background: linear-gradient(180deg, rgba(255, 122, 47, 0.4), rgba(255, 122, 47, 0.16)); }
+
     .hidden { display: none !important; }
 
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 1.9rem + env(safe-area-inset-bottom));
+      transform: translate(-50%, 12px);
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Wider screens ---------- */
+    @media (min-width: 720px) {
+      .header-inner { flex-wrap: nowrap; }
+      .form-actions { align-items: center; }
+      .form-actions .btn-block { width: auto; min-width: 220px; flex: 0 1 auto; }
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero { padding: 1.35rem 1.5rem; }
+      .hero-number { font-size: 3.6rem; }
+      .pill-field input { width: 185px; }
+      .card { padding: 1.15rem; }
+    }
+
+    /* ---------- Print ---------- */
     @media print {
-      header .profile-box, .form-card, .toolbar, .row-actions, th:last-child, td:last-child, #chartTooltip {
-        display: none !important;
-      }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
+      header, .bottom-nav, .view:not(#view-games), .filters, .search-wrap,
+      .game-actions, #resultCount, .active-pills, #chartTooltip, .toast,
+      .section-head { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { padding: 0; max-width: none; }
+      #view-games { display: block !important; }
+      #gameLogCard { border: none; box-shadow: none; padding: 0; background: #fff; }
+      .game-card { background: #fff; border: 1px solid #ccc; color: #000; break-inside: avoid; }
+      .game-date { background: #f3f4f6; border-color: #ccc; }
+      .gmon { color: #b45309; }
+      .teams, .gday { color: #000; }
+      .badge, .crew-pill, .score-chip { background: #f3f4f6 !important; color: #111 !important; border-color: #ccc !important; }
+      .meta-text, .notes-line { color: #333; }
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🏀</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3v18M5.6 5.6c4 3.2 4 9.6 0 12.8M18.4 5.6c-4 3.2-4 9.6 0 12.8" />
+          </svg>
+        </div>
         <div>
           <h1>CourtLog</h1>
-          <p>Basketball Referee Game Tracker &amp; Analytics</p>
+          <p>Referee game tracker</p>
         </div>
       </div>
       <div class="header-controls">
-        <div class="profile-box">
-          <label for="seasonFilter">Season:</label>
-          <select id="seasonFilter">
+        <label class="pill-field">
+          <span>Season</span>
+          <select id="seasonFilter" aria-label="Season filter">
             <option value="">All Time</option>
           </select>
-        </div>
-        <div class="profile-box">
-          <label for="myNameInput">My Name:</label>
-          <input id="myNameInput" type="text" placeholder="e.g. Shadi AlSaleem" />
-        </div>
+        </label>
+        <label class="pill-field">
+          <span>Me</span>
+          <input id="myNameInput" type="text" placeholder="Your referee name" autocomplete="off" aria-label="My referee name" />
+        </label>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="stats-grid" aria-label="Statistics">
-      <div class="stat-card accent-bar">
-        <div class="stat-label">Total Games</div>
-        <div class="stat-value" id="statTotal">0</div>
-        <div class="stat-sub" id="statMechanics">0 × 3PO · 0 × 2PO</div>
-      </div>
-      <div class="stat-card cc-bar">
-        <div class="stat-label">Crew Chief (CC)</div>
-        <div class="stat-value" id="statCC">0</div>
-        <div class="stat-sub" id="statCCSub">Set "My Name" to track</div>
-      </div>
-      <div class="stat-card u1-bar">
-        <div class="stat-label">Umpire 1 (U1)</div>
-        <div class="stat-value" id="statU1">0</div>
-        <div class="stat-sub" id="statU1Sub">Set "My Name" to track</div>
-      </div>
-      <div class="stat-card u2-bar">
-        <div class="stat-label">Umpire 2 (U2)</div>
-        <div class="stat-value" id="statU2">0</div>
-        <div class="stat-sub" id="statU2Sub">3-person mechanics</div>
-      </div>
-      <div class="stat-card fee-bar">
-        <div class="stat-label">Total Revenue</div>
-        <div class="stat-value" id="statFees">—</div>
-        <div class="stat-sub" id="statFeesSub">Optional fee tracking</div>
-      </div>
-    </section>
-
-    <section id="analyticsSection" class="card hidden">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">📊 Referee Analytics &amp; Insights</h2>
-          <div class="sub-meta">Tap any bar, slice, partner, or team below to filter your Game Log</div>
+    <!-- ================= HOME ================= -->
+    <section id="view-home" class="view active" aria-label="Dashboard">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow" id="heroSeason">All Time</div>
+            <div class="hero-label">Games officiated</div>
+          </div>
+          <span class="hero-chip">🏀 CourtLog</span>
         </div>
-        <button type="button" id="toggleAnalyticsBtn" class="btn-secondary btn-sm">Collapse Charts</button>
-      </div>
-
-      <div id="analyticsBody">
-        <div id="insightsStrip" class="insights-strip"></div>
-
-        <div class="analytics-grid">
-          <div class="chart-box span-7">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title">Monthly Activity &amp; Revenue</h3>
-                <div class="chart-sub">Tap a month bar to filter games</div>
-              </div>
-              <div class="seg-control" role="tablist">
-                <button type="button" class="seg-btn active" data-monthly-mode="games">Games</button>
-                <button type="button" class="seg-btn" data-monthly-mode="revenue">Revenue</button>
-              </div>
-            </div>
-            <div class="svg-wrap" id="monthlyChartWrap"></div>
-            <div class="mini-legend" id="monthlyLegend"></div>
-          </div>
-
-          <div class="chart-box span-5">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title" id="roleDonutTitle">My Role Split</h3>
-                <div class="chart-sub">Tap a role to filter</div>
-              </div>
-            </div>
-            <div id="roleDonutContainer"></div>
-          </div>
-
-          <div class="chart-box span-6">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title">Games &amp; Revenue by Category</h3>
-                <div class="chart-sub">Tap a category to filter</div>
-              </div>
-            </div>
-            <div id="categoryDonutContainer"></div>
-          </div>
-
-          <div class="chart-box span-6">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title">Court Days (Day of Week)</h3>
-                <div class="chart-sub">Which days you officiate most often</div>
-              </div>
-            </div>
-            <div id="weekdayChartContainer"></div>
-          </div>
-
-          <div class="chart-box span-6">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title">Crewmate Chemistry</h3>
-                <div class="chart-sub">Top partners &amp; their positions alongside you</div>
-              </div>
-              <div class="mini-legend">
-                <span><span class="legend-dot" style="background:var(--cc)"></span>as CC</span>
-                <span><span class="legend-dot" style="background:var(--u1)"></span>as U1</span>
-                <span><span class="legend-dot" style="background:var(--u2)"></span>as U2</span>
-              </div>
-            </div>
-            <div id="partnersChartContainer" class="hbar-list"></div>
-          </div>
-
-          <div class="chart-box span-6">
-            <div class="chart-head">
-              <div>
-                <h3 class="chart-title">Most Officiated Teams</h3>
-                <div class="chart-sub">Home vs. Away appearances</div>
-              </div>
-              <div class="mini-legend">
-                <span><span class="legend-dot" style="background:var(--accent)"></span>Home</span>
-                <span><span class="legend-dot" style="background:var(--away)"></span>Away</span>
-              </div>
-            </div>
-            <div id="teamsChartContainer" class="hbar-list"></div>
-          </div>
+        <div class="hero-main">
+          <div class="hero-number" id="statTotal">0</div>
+          <div class="hero-meta" id="statMechanics">0 × 3PO · 0 × 2PO</div>
+        </div>
+        <div class="mech-bar" aria-hidden="true">
+          <span id="mech3Bar" class="mech-3" style="width:0%"></span>
+          <span id="mech2Bar" class="mech-2" style="width:0%"></span>
+        </div>
+        <div class="mech-legend">
+          <span><i class="dot dot-3"></i>3-person mechanics</span>
+          <span><i class="dot dot-2"></i>2-person mechanics</span>
         </div>
       </div>
-    </section>
 
-    <section class="card form-card">
-      <div class="card-header">
-        <h2 class="card-title" id="formTitle">Log New Game</h2>
-        <button type="button" id="toggleExtrasBtn" class="extras-toggle">+ Show Optional Details (Venue, Score, Fee, Notes)</button>
-      </div>
-      <form id="gameForm">
-        <input type="hidden" id="gameId" />
-        <div class="form-grid">
-          <div class="field col-3">
-            <label for="dateInput">Date *</label>
-            <input id="dateInput" type="date" required />
-          </div>
-          <div class="field col-3">
-            <label for="categoryInput">Category *</label>
-            <input id="categoryInput" type="text" list="categorySuggestions" placeholder="e.g. Men U18 D1, Women U16 D1" required />
-            <datalist id="categorySuggestions"></datalist>
-          </div>
-          <div class="field col-3">
-            <label for="homeInput">Home Team *</label>
-            <input id="homeInput" type="text" list="teamSuggestions" placeholder="Home team" required />
-          </div>
-          <div class="field col-3">
-            <label for="awayInput">Away Team *</label>
-            <input id="awayInput" type="text" list="teamSuggestions" placeholder="Away team" required />
-          </div>
+      <section class="stats-grid" aria-label="My statistics">
+        <div class="stat-card" style="--c:var(--cc)" data-role-jump="CC" title="Show my CC games">
+          <div class="stat-top"><span class="stat-ico">CC</span><span class="stat-label">Crew Chief</span></div>
+          <div class="stat-value" id="statCC">0</div>
+          <div class="stat-sub" id="statCCSub">Set "Me" to track</div>
+        </div>
+        <div class="stat-card" style="--c:var(--u1)" data-role-jump="U1" title="Show my U1 games">
+          <div class="stat-top"><span class="stat-ico">U1</span><span class="stat-label">Umpire 1</span></div>
+          <div class="stat-value" id="statU1">0</div>
+          <div class="stat-sub" id="statU1Sub">Set "Me" to track</div>
+        </div>
+        <div class="stat-card" style="--c:var(--u2)" data-role-jump="U2" title="Show my U2 games">
+          <div class="stat-top"><span class="stat-ico">U2</span><span class="stat-label">Umpire 2</span></div>
+          <div class="stat-value" id="statU2">0</div>
+          <div class="stat-sub" id="statU2Sub">3-person mechanics</div>
+        </div>
+        <div class="stat-card" style="--c:var(--ok, #22c55e)">
+          <div class="stat-top"><span class="stat-ico">$</span><span class="stat-label">Revenue</span></div>
+          <div class="stat-value" id="statFees">—</div>
+          <div class="stat-sub" id="statFeesSub">Optional fee tracking</div>
+        </div>
+      </section>
 
-          <div class="field col-4">
-            <div class="label-row">
-              <label for="ccInput">Crew Chief (CC) *</label>
-              <button type="button" class="quick-me hidden" data-role-fill="cc">I'm CC</button>
-            </div>
-            <input id="ccInput" type="text" list="refSuggestions" placeholder="Crew Chief name" required />
+      <section id="analyticsSection" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📊 Referee Analytics</h2>
+            <div class="sub-meta">Tap a bar, slice, partner, or team to filter your game log</div>
           </div>
-          <div class="field col-4">
-            <div class="label-row">
-              <label for="u1Input">Umpire 1 (U1) *</label>
-              <button type="button" class="quick-me hidden" data-role-fill="u1">I'm U1</button>
-            </div>
-            <input id="u1Input" type="text" list="refSuggestions" placeholder="Umpire 1 name" required />
-          </div>
-          <div class="field col-4">
-            <div class="label-row">
-              <label for="u2Input">Umpire 2 (U2) <span style="font-weight:400;color:#64748b;">(optional for 2PO)</span></label>
-              <button type="button" class="quick-me hidden" data-role-fill="u2">I'm U2</button>
-            </div>
-            <input id="u2Input" type="text" list="refSuggestions" placeholder="Umpire 2 name" />
-          </div>
+          <button type="button" id="toggleAnalyticsBtn" class="btn-secondary btn-sm">Collapse Charts</button>
+        </div>
 
-          <div id="extrasBox" class="col-12 extras-box hidden">
-            <div class="form-grid">
-              <div class="field col-2">
-                <label for="timeInput">Tip-off Time</label>
-                <input id="timeInput" type="time" />
-              </div>
-              <div class="field col-4">
-                <label for="venueInput">Gym / Venue</label>
-                <input id="venueInput" type="text" list="venueSuggestions" placeholder="e.g. Main Arena" />
-              </div>
-              <div class="field col-2">
-                <label>Final Score (H - A)</label>
-                <div class="score-pair">
-                  <input id="homeScoreInput" type="number" min="0" placeholder="H" aria-label="Home score" />
-                  <span>-</span>
-                  <input id="awayScoreInput" type="number" min="0" placeholder="A" aria-label="Away score" />
+        <div id="analyticsBody">
+          <div id="insightsStrip" class="insights-strip"></div>
+
+          <div class="analytics-grid">
+            <div class="chart-box span-7">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Monthly Activity &amp; Revenue</h3>
+                  <div class="chart-sub">Tap a month bar to filter games</div>
+                </div>
+                <div class="seg-control" role="tablist">
+                  <button type="button" class="seg-btn active" data-monthly-mode="games">Games</button>
+                  <button type="button" class="seg-btn" data-monthly-mode="revenue">Revenue</button>
                 </div>
               </div>
-              <div class="field col-2">
-                <label for="feeInput">Game Fee</label>
-                <input id="feeInput" type="number" min="0" step="0.01" placeholder="e.g. 3587" />
+              <div class="svg-wrap" id="monthlyChartWrap"></div>
+              <div class="mini-legend" id="monthlyLegend"></div>
+            </div>
+
+            <div class="chart-box span-5">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title" id="roleDonutTitle">My Role Split</h3>
+                  <div class="chart-sub">Tap a role to filter</div>
+                </div>
               </div>
-              <div class="field col-2">
-                <label class="checkbox-inline">
-                  <input id="paidInput" type="checkbox" />
-                  Fee Paid
-                </label>
+              <div id="roleDonutContainer"></div>
+            </div>
+
+            <div class="chart-box span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Games &amp; Revenue by Category</h3>
+                  <div class="chart-sub">Tap a category to filter</div>
+                </div>
               </div>
-              <div class="field col-12">
-                <label for="notesInput">Referee Notes (technicals, observations, mechanics)</label>
-                <textarea id="notesInput" rows="2" placeholder="Optional post-game notes..."></textarea>
+              <div id="categoryDonutContainer"></div>
+            </div>
+
+            <div class="chart-box span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Court Days (Day of Week)</h3>
+                  <div class="chart-sub">Which days you officiate most often</div>
+                </div>
               </div>
+              <div id="weekdayChartContainer"></div>
+            </div>
+
+            <div class="chart-box span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Crewmate Chemistry</h3>
+                  <div class="chart-sub">Top partners &amp; their positions alongside you</div>
+                </div>
+                <div class="mini-legend">
+                  <span><span class="legend-dot" style="background:var(--cc)"></span>as CC</span>
+                  <span><span class="legend-dot" style="background:var(--u1)"></span>as U1</span>
+                  <span><span class="legend-dot" style="background:var(--u2)"></span>as U2</span>
+                </div>
+              </div>
+              <div id="partnersChartContainer" class="hbar-list"></div>
+            </div>
+
+            <div class="chart-box span-6">
+              <div class="chart-head">
+                <div>
+                  <h3 class="chart-title">Most Officiated Teams</h3>
+                  <div class="chart-sub">Home vs. Away appearances</div>
+                </div>
+                <div class="mini-legend">
+                  <span><span class="legend-dot" style="background:var(--accent)"></span>Home</span>
+                  <span><span class="legend-dot" style="background:var(--away)"></span>Away</span>
+                </div>
+              </div>
+              <div id="teamsChartContainer" class="hbar-list"></div>
             </div>
           </div>
-
-          <div class="col-12 form-actions">
-            <button type="submit" id="submitBtn" class="btn-primary">Save Game</button>
-            <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel Edit</button>
-          </div>
         </div>
-        <datalist id="teamSuggestions"></datalist>
-        <datalist id="refSuggestions"></datalist>
-        <datalist id="venueSuggestions"></datalist>
-      </form>
+      </section>
     </section>
 
-    <section class="card" id="gameLogCard">
-      <div class="card-header">
+    <!-- ================= GAMES ================= -->
+    <section id="view-games" class="view" aria-label="Game log">
+      <div class="section-head">
         <div>
-          <h2 class="card-title">Game Log</h2>
+          <h2 class="section-title">Game Log</h2>
           <div id="resultCount" class="sub-meta">0 games shown</div>
-          <div id="activeFilterPills" class="active-pills hidden"></div>
-        </div>
-        <div class="data-actions">
-          <button type="button" id="fixPlaceholderBtn" class="btn-warn btn-sm hidden">Fix "Your Name" in Games</button>
-          <button type="button" id="loadSampleBtn" class="btn-secondary btn-sm">Load Sample</button>
-          <button type="button" id="exportCsvBtn" class="btn-secondary btn-sm">Export CSV</button>
-          <button type="button" id="exportJsonBtn" class="btn-secondary btn-sm">Backup JSON</button>
-          <label class="btn-secondary btn-sm btn-file" for="importJsonInput">
-            Import JSON
-            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-          <button type="button" id="printBtn" class="btn-secondary btn-sm">Print</button>
-          <button type="button" id="clearAllBtn" class="btn-danger btn-sm">Clear All</button>
         </div>
       </div>
 
-      <div class="toolbar">
+      <div id="activeFilterPills" class="active-pills hidden"></div>
+
+      <section class="card" id="gameLogCard">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="searchInput" type="text" placeholder="Search team, category, official, venue..." aria-label="Search games" />
+        </div>
         <div class="filters">
-          <input id="searchInput" type="text" placeholder="Search team, category, official, venue..." />
-          <select id="filterCategory">
+          <select id="filterCategory" aria-label="Filter by category">
             <option value="">All Categories</option>
           </select>
-          <select id="filterRole">
+          <select id="filterRole" aria-label="Filter by my role">
             <option value="">All Roles</option>
             <option value="CC">My Role: CC</option>
             <option value="U1">My Role: U1</option>
             <option value="U2">My Role: U2</option>
           </select>
-          <select id="filterMechanics">
+          <select id="filterMechanics" aria-label="Filter by mechanics">
             <option value="">All Mechanics</option>
             <option value="3PO">3-Person (3PO)</option>
             <option value="2PO">2-Person (2PO)</option>
           </select>
-          <select id="filterFeeStatus">
+          <select id="filterFeeStatus" aria-label="Filter by fee status">
             <option value="">All Fee Status</option>
             <option value="paid">Paid</option>
             <option value="unpaid">Unpaid</option>
           </select>
           <button type="button" id="resetFiltersBtn" class="btn-secondary btn-sm hidden">Clear Filters</button>
         </div>
+        <div id="gamesList" class="games-list"></div>
+      </section>
+    </section>
+
+    <!-- ================= LOG / ADD ================= -->
+    <section id="view-add" class="view" aria-label="Log a game">
+      <section class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="formTitle">Log New Game</h2>
+            <div class="sub-meta">Fields marked * are required</div>
+          </div>
+        </div>
+        <form id="gameForm">
+          <input type="hidden" id="gameId" />
+          <div class="form-grid">
+            <div class="form-section-label">Game</div>
+            <div class="field col-4">
+              <label for="dateInput">Date *</label>
+              <input id="dateInput" type="date" required />
+            </div>
+            <div class="field col-4">
+              <label for="timeInput">Tip-off Time <span class="opt">(optional)</span></label>
+              <input id="timeInput" type="time" />
+            </div>
+            <div class="field col-4">
+              <label for="categoryInput">Category *</label>
+              <input id="categoryInput" type="text" list="categorySuggestions" placeholder="e.g. Men U18 D1" required autocomplete="off" />
+              <datalist id="categorySuggestions"></datalist>
+            </div>
+
+            <div class="form-section-label">Matchup</div>
+            <div class="field col-6">
+              <label for="homeInput">Home Team *</label>
+              <input id="homeInput" type="text" list="teamSuggestions" placeholder="Home team" required autocomplete="off" />
+            </div>
+            <div class="field col-6">
+              <label for="awayInput">Away Team *</label>
+              <input id="awayInput" type="text" list="teamSuggestions" placeholder="Away team" required autocomplete="off" />
+            </div>
+            <div class="field col-12">
+              <label for="venueInput">Gym / Venue <span class="opt">(optional)</span></label>
+              <input id="venueInput" type="text" list="venueSuggestions" placeholder="e.g. Main Arena" autocomplete="off" />
+            </div>
+
+            <div class="form-section-label">Crew</div>
+            <div class="field col-4">
+              <div class="label-row">
+                <label for="ccInput">Crew Chief (CC) *</label>
+                <button type="button" class="quick-me hidden" data-role-fill="cc">I'm CC</button>
+              </div>
+              <input id="ccInput" type="text" list="refSuggestions" placeholder="Crew Chief name" required autocomplete="off" />
+            </div>
+            <div class="field col-4">
+              <div class="label-row">
+                <label for="u1Input">Umpire 1 (U1) *</label>
+                <button type="button" class="quick-me hidden" data-role-fill="u1">I'm U1</button>
+              </div>
+              <input id="u1Input" type="text" list="refSuggestions" placeholder="Umpire 1 name" required autocomplete="off" />
+            </div>
+            <div class="field col-4">
+              <div class="label-row">
+                <label for="u2Input">Umpire 2 (U2) <span class="opt">(2PO optional)</span></label>
+                <button type="button" class="quick-me hidden" data-role-fill="u2">I'm U2</button>
+              </div>
+              <input id="u2Input" type="text" list="refSuggestions" placeholder="Umpire 2 name" autocomplete="off" />
+            </div>
+
+            <div id="extrasBox" class="col-12 extras-box hidden">
+              <div class="form-grid">
+                <div class="field col-4">
+                  <label>Final Score (H - A)</label>
+                  <div class="score-pair">
+                    <input id="homeScoreInput" type="number" min="0" inputmode="numeric" placeholder="H" aria-label="Home score" />
+                    <span>-</span>
+                    <input id="awayScoreInput" type="number" min="0" inputmode="numeric" placeholder="A" aria-label="Away score" />
+                  </div>
+                </div>
+                <div class="field col-4">
+                  <label for="feeInput">Game Fee</label>
+                  <input id="feeInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 3587" />
+                </div>
+                <div class="field col-4">
+                  <label class="checkbox-inline">
+                    <input id="paidInput" type="checkbox" />
+                    Fee Paid
+                  </label>
+                </div>
+                <div class="field col-12">
+                  <label for="notesInput">Referee Notes <span class="opt">(technicals, observations, mechanics)</span></label>
+                  <textarea id="notesInput" rows="2" placeholder="Optional post-game notes..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 form-actions">
+              <button type="submit" id="submitBtn" class="btn-primary btn-lg btn-block">Save Game</button>
+              <button type="button" id="cancelEditBtn" class="btn-secondary btn-lg hidden">Cancel Edit</button>
+              <button type="button" id="toggleExtrasBtn" class="extras-toggle">+ Optional details</button>
+            </div>
+          </div>
+          <datalist id="teamSuggestions"></datalist>
+          <datalist id="refSuggestions"></datalist>
+          <datalist id="venueSuggestions"></datalist>
+        </form>
+      </section>
+    </section>
+
+    <!-- ================= DATA ================= -->
+    <section id="view-data" class="view" aria-label="Data and backup">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Backup &amp; Tools</h2>
+          <div class="sub-meta">Your games are stored on this device only</div>
+        </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Teams &amp; Score</th>
-              <th>Category</th>
-              <th>Crew (CC / U1 / U2)</th>
-              <th>Details</th>
-              <th style="width:165px;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="gamesTableBody"></tbody>
-        </table>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-icon">💾</div>
+          <div class="tool-title">Backup &amp; Restore</div>
+          <p class="tool-text">Save a full JSON backup. Restore it later or move it to a new phone.</p>
+          <div class="tool-actions">
+            <button type="button" id="exportJsonBtn" class="btn-primary btn-sm">Backup JSON</button>
+            <label class="btn-secondary btn-sm btn-file" for="importJsonInput">
+              Import JSON
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" id="fixPlaceholderBtn" class="btn-warn btn-sm hidden">Fix "Your Name"</button>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">📤</div>
+          <div class="tool-title">Spreadsheet Export</div>
+          <p class="tool-text">Export every game as a CSV file for Excel or Google Sheets.</p>
+          <div class="tool-actions">
+            <button type="button" id="exportCsvBtn" class="btn-secondary btn-sm">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">🖨️</div>
+          <div class="tool-title">Print Game Log</div>
+          <p class="tool-text">Print or save the game log as a PDF from the print menu.</p>
+          <div class="tool-actions">
+            <button type="button" id="printBtn" class="btn-secondary btn-sm">Print</button>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">🏀</div>
+          <div class="tool-title">Sample Data</div>
+          <p class="tool-text">Add a few demo games to try the charts and filters.</p>
+          <div class="tool-actions">
+            <button type="button" id="loadSampleBtn" class="btn-secondary btn-sm">Load Sample</button>
+          </div>
+        </div>
+
+        <div class="tool-card danger">
+          <div class="tool-icon">🗑️</div>
+          <div class="tool-title">Clear All Games</div>
+          <p class="tool-text">Delete every saved game on this device. Make a backup first.</p>
+          <div class="tool-actions">
+            <button type="button" id="clearAllBtn" class="btn-danger btn-sm">Clear All</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M10 21v-6h4v6" /></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none" /><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none" /><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none" /></svg>
+      <span>Games</span>
+    </button>
+    <button type="button" class="nav-btn add-btn" data-tab="add">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>
+      <span>Log</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z" /><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7" /><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5" /></svg>
+      <span>Data</span>
+    </button>
+  </nav>
+
   <div id="chartTooltip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+
     const STORAGE_KEY = "courtlog_games_v1";
     const PROFILE_KEY = "courtlog_my_name_v1";
 
@@ -1053,8 +1335,8 @@
     ];
 
     const CAT_PALETTE = [
-      "#ea580c", "#2563eb", "#16a34a", "#9333ea",
-      "#0891b2", "#d97706", "#db2777", "#4f46e5"
+      "#ff7a2f", "#60a5fa", "#34d399", "#c084fc",
+      "#22d3ee", "#fbbf24", "#fb7185", "#818cf8"
     ];
 
     const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1119,7 +1401,8 @@
     const filterFeeStatus = document.getElementById("filterFeeStatus");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const activeFilterPills = document.getElementById("activeFilterPills");
-    const gamesTableBody = document.getElementById("gamesTableBody");
+    const gamesList = document.getElementById("gamesList");
+    const toastEl = document.getElementById("toast");
     const resultCount = document.getElementById("resultCount");
 
     const statTotal = document.getElementById("statTotal");
@@ -1136,6 +1419,63 @@
     myNameInput.value = myName;
     setDefaultDate();
     render();
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function showTab(name) {
+      document.querySelectorAll(".view").forEach(v => {
+        v.classList.toggle("active", v.id === `view-${name}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const on = b.getAttribute("data-tab") === name;
+        b.classList.toggle("active", on);
+        if (on) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showTab(btn.getAttribute("data-tab")));
+    });
+
+    document.querySelectorAll("[data-role-jump]").forEach(card => {
+      card.addEventListener("click", () => {
+        if (!myName) { showTab("add"); showToast("Add your name first"); return; }
+        const role = card.getAttribute("data-role-jump");
+        filterRole.value = filterRole.value === role ? "" : role;
+        renderAnalytics();
+        renderTable();
+        showTab("games");
+      });
+    });
+
+    gamesList.addEventListener("click", (e) => {
+      const emptyBtn = e.target.closest("[data-empty-action]");
+      if (emptyBtn) {
+        const kind = emptyBtn.getAttribute("data-empty-action");
+        if (kind === "add") { resetForm(); showTab("add"); }
+        if (kind === "sample") loadSampleData();
+        return;
+      }
+      const clearBtn = e.target.closest("[data-clear-all-filters]");
+      if (clearBtn) { clearAllFilters(); return; }
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const action = actionBtn.getAttribute("data-action");
+      const id = actionBtn.getAttribute("data-id");
+      if (action === "edit") editGame(id);
+      if (action === "duplicate") duplicateGame(id);
+      if (action === "delete") deleteGame(id);
+      if (action === "toggle-paid") togglePaid(id);
+    });
 
     myNameInput.addEventListener("input", () => {
       myName = myNameInput.value.trim();
@@ -1170,8 +1510,8 @@
     toggleExtrasBtn.addEventListener("click", () => {
       const hidden = extrasBox.classList.toggle("hidden");
       toggleExtrasBtn.textContent = hidden
-        ? "+ Show Optional Details (Venue, Score, Fee, Notes)"
-        : "− Hide Optional Details";
+        ? "+ Optional details"
+        : "− Hide optional details";
     });
 
     document.querySelectorAll("[data-role-fill]").forEach(btn => {
@@ -1233,6 +1573,7 @@
       saveGames();
       resetForm();
       render();
+      showToast(existingIdx >= 0 ? "Game updated" : "Game saved");
     });
 
     cancelEditBtn.addEventListener("click", resetForm);
@@ -1283,6 +1624,7 @@
         activeMonthFilter = activeMonthFilter === m ? "" : m;
         renderAnalytics();
         renderTable();
+        showTab("games");
         return;
       }
       const roleBtn = e.target.closest("[data-filter-role]");
@@ -1291,6 +1633,7 @@
         filterRole.value = filterRole.value === r ? "" : r;
         renderAnalytics();
         renderTable();
+        showTab("games");
         return;
       }
       const catBtn = e.target.closest("[data-filter-cat]");
@@ -1299,6 +1642,7 @@
         filterCategory.value = filterCategory.value === c ? "" : c;
         renderAnalytics();
         renderTable();
+        showTab("games");
         return;
       }
       const partnerBtn = e.target.closest("[data-filter-partner]");
@@ -1307,6 +1651,7 @@
         activePartnerFilter = activePartnerFilter === p ? "" : p;
         renderAnalytics();
         renderTable();
+        showTab("games");
         return;
       }
       const teamBtn = e.target.closest("[data-filter-team]");
@@ -1315,6 +1660,7 @@
         activeTeamFilter = activeTeamFilter === t ? "" : t;
         renderAnalytics();
         renderTable();
+        showTab("games");
         return;
       }
       const feeBtn = e.target.closest("[data-filter-unpaid]");
@@ -1322,19 +1668,8 @@
         filterFeeStatus.value = filterFeeStatus.value === "unpaid" ? "" : "unpaid";
         renderAnalytics();
         renderTable();
-        document.getElementById("gameLogCard").scrollIntoView({ behavior: "smooth" });
+        showTab("games");
       }
-    });
-
-    gamesTableBody.addEventListener("click", (e) => {
-      const actionBtn = e.target.closest("[data-action]");
-      if (!actionBtn) return;
-      const action = actionBtn.getAttribute("data-action");
-      const id = actionBtn.getAttribute("data-id");
-      if (action === "edit") editGame(id);
-      if (action === "duplicate") duplicateGame(id);
-      if (action === "delete") deleteGame(id);
-      if (action === "toggle-paid") togglePaid(id);
     });
 
     document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
@@ -1355,6 +1690,7 @@
         saveGames();
         resetForm();
         clearAllFilters();
+        showToast("All games cleared");
       }
     });
 
@@ -1520,7 +1856,7 @@
       );
       if (hasExtras) {
         extrasBox.classList.remove("hidden");
-        toggleExtrasBtn.textContent = "− Hide Optional Details";
+        toggleExtrasBtn.textContent = "− Hide optional details";
       }
     }
 
@@ -1547,7 +1883,7 @@
       formTitle.textContent = "Edit Game";
       submitBtn.textContent = "Update Game";
       cancelEditBtn.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showTab("add");
     }
 
     function duplicateGame(id) {
@@ -1573,7 +1909,7 @@
       formTitle.textContent = "Log New Game (Cloned)";
       submitBtn.textContent = "Save Game";
       cancelEditBtn.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showTab("add");
     }
 
     function togglePaid(id) {
@@ -1590,6 +1926,7 @@
       saveGames();
       if (gameIdInput.value === id) resetForm();
       render();
+      showToast("Game deleted");
     }
 
     function normalize(str) {
@@ -1658,7 +1995,11 @@
 
       statTotal.textContent = scoped.length;
       const uniqueCats = new Set(scoped.map(g => normalize(g.category)).filter(Boolean));
-      statMechanics.textContent = `${threePO} × 3PO · ${twoPO} × 2PO · ${uniqueCats.size} cat.`;
+      statMechanics.textContent = `${threePO} × 3-person · ${twoPO} × 2-person · ${uniqueCats.size} categories`;
+      const scopedTotal = scoped.length || 1;
+      document.getElementById("mech3Bar").style.width = `${(threePO / scopedTotal) * 100}%`;
+      document.getElementById("mech2Bar").style.width = `${(twoPO / scopedTotal) * 100}%`;
+      document.getElementById("heroSeason").textContent = seasonFilter.value ? `Season ${seasonFilter.value}` : "All Time";
 
       let totalFees = 0;
       let paidFees = 0;
@@ -1683,8 +2024,8 @@
         statCC.textContent = "—";
         statU1.textContent = "—";
         statU2.textContent = "—";
-        statCCSub.textContent = 'Enter "My Name" above';
-        statU1Sub.textContent = 'Enter "My Name" above';
+        statCCSub.textContent = 'Enter your name above';
+        statU1Sub.textContent = 'Enter your name above';
         statU2Sub.textContent = "3-person mechanics";
         return;
       }
@@ -1766,7 +2107,7 @@
           icon: "🏟️",
           kicker: "Most Officiated Team",
           main: topTeam[0],
-          detail: `${total} games (${topTeam[1].home} Home · ${topTeam[1].away} Away)`,
+          detail: `${total} ${total === 1 ? "game" : "games"} (${topTeam[1].home} Home · ${topTeam[1].away} Away)`,
           attr: `data-filter-team="${escapeHtml(topTeam[0])}"`
         });
       }
@@ -1892,8 +2233,8 @@
         const y = padT + plotH * (1 - frac);
         const val = Math.round(maxVal * frac);
         gridHtml += `
-          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${frac === 0 ? "" : "3 3"}" />
-          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${formatCompact(val)}</text>
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e2a42" stroke-dasharray="${frac === 0 ? "" : "3 3"}" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#8b9ab3">${formatCompact(val)}</text>
         `;
       });
 
@@ -1906,17 +2247,17 @@
 
         const segs = isRev
           ? [
-              { val: d.paidRev, color: "#16a34a" },
+              { val: d.paidRev, color: "#22c55e" },
               { val: d.unpaidRev, color: "#f59e0b" }
             ]
           : (me
               ? [
-                  { val: d.cc, color: "#3b82f6" },
-                  { val: d.u1, color: "#22c55e" },
-                  { val: d.u2, color: "#a855f7" },
-                  { val: d.other, color: "#94a3b8" }
+                  { val: d.cc, color: "#60a5fa" },
+                  { val: d.u1, color: "#34d399" },
+                  { val: d.u2, color: "#c084fc" },
+                  { val: d.other, color: "#64748b" }
                 ]
-              : [{ val: d.total, color: "#ea580c" }]);
+              : [{ val: d.total, color: "#ff7a2f" }]);
 
         const totalBarVal = segs.reduce((s, item) => s + item.val, 0);
         let currentBottom = padT + plotH;
@@ -1939,12 +2280,12 @@
         const topY = currentBottom;
         barsHtml += `
           <g class="chart-bar-interactive" data-filter-month="${ym}" data-tip="${escapeHtml(tipLines)}">
-            ${isActive ? `<rect x="${x - 4}" y="${padT - 2}" width="${barW + 8}" height="${plotH + 4}" fill="rgba(234,88,12,0.12)" stroke="#ea580c" stroke-width="1.5" rx="5" />` : ""}
+            ${isActive ? `<rect x="${x - 4}" y="${padT - 2}" width="${barW + 8}" height="${plotH + 4}" fill="rgba(255,122,47,0.14)" stroke="#ff7a2f" stroke-width="1.5" rx="5" />` : ""}
             ${stackRects}
-            <text x="${x + barW / 2}" y="${Math.max(padT + 10, topY - 5)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">
+            <text x="${x + barW / 2}" y="${Math.max(padT + 10, topY - 5)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f1f5f9">
               ${isRev ? formatCompact(totalBarVal) : d.total}
             </text>
-            <text x="${x + barW / 2}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#ea580c" : "#475569"}">
+            <text x="${x + barW / 2}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11" font-weight="${isActive ? "800" : "600"}" fill="${isActive ? "#ffb98a" : "#a9b8d0"}">
               ${escapeHtml(label)}
             </text>
           </g>
@@ -1955,7 +2296,7 @@
 
       if (isRev) {
         legendEl.innerHTML = `
-          <span><span class="legend-dot" style="background:#16a34a"></span>Paid</span>
+          <span><span class="legend-dot" style="background:#22c55e"></span>Paid</span>
           <span><span class="legend-dot" style="background:#f59e0b"></span>Unpaid</span>
         `;
       } else if (me) {
@@ -1992,7 +2333,7 @@
             offset += len;
             return c;
           }).join("")
-        : `<circle cx="70" cy="70" r="${r}" fill="transparent" stroke="#e2e8f0" stroke-width="20" />`;
+        : `<circle cx="70" cy="70" r="${r}" fill="transparent" stroke="#1e2a42" stroke-width="20" />`;
 
       return `
         <div class="donut-wrap">
@@ -2017,8 +2358,8 @@
         const threePO = scoped.filter(g => Boolean((g.crew.u2 || "").trim())).length;
         const twoPO = scoped.length - threePO;
         const slices = [
-          { label: "3-Person (3PO)", value: threePO, color: "#9333ea", attr: "" },
-          { label: "2-Person (2PO)", value: twoPO, color: "#0284c7", attr: "" }
+          { label: "3-Person (3PO)", value: threePO, color: "#a78bfa", attr: "" },
+          { label: "2-Person (2PO)", value: twoPO, color: "#38bdf8", attr: "" }
         ];
         container.innerHTML = `
           <div class="donut-layout">
@@ -2046,9 +2387,9 @@
       });
       const myTotal = cc + u1 + u2;
       const slices = [
-        { label: "Crew Chief (CC)", value: cc, color: "#3b82f6", role: "CC", attr: `data-filter-role="CC"` },
-        { label: "Umpire 1 (U1)", value: u1, color: "#22c55e", role: "U1", attr: `data-filter-role="U1"` },
-        { label: "Umpire 2 (U2)", value: u2, color: "#a855f7", role: "U2", attr: `data-filter-role="U2"` }
+        { label: "Crew Chief (CC)", value: cc, color: "#60a5fa", role: "CC", attr: `data-filter-role="CC"` },
+        { label: "Umpire 1 (U1)", value: u1, color: "#34d399", role: "U1", attr: `data-filter-role="U1"` },
+        { label: "Umpire 2 (U2)", value: u2, color: "#c084fc", role: "U2", attr: `data-filter-role="U2"` }
       ];
 
       container.innerHTML = `
@@ -2303,17 +2644,26 @@
         (filteredRev > 0 ? ` · ${formatNum(filteredRev)} revenue` : "");
 
       if (!filtered.length) {
-        gamesTableBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="empty-state">
-              ${scoped.length ? "No games match your current filters." : "No games logged yet. Add your first game above or click Load Sample."}
-            </td>
-          </tr>
-        `;
+        gamesList.innerHTML = scoped.length
+          ? `<div class="empty-state">
+               <div class="empty-icon">🔎</div>
+               <div class="empty-title">No games match your filters</div>
+               <div class="empty-text">Try a different search or clear the filters.</div>
+               <div class="empty-actions"><button type="button" class="btn-secondary btn-sm" data-clear-all-filters="1">Clear Filters</button></div>
+             </div>`
+          : `<div class="empty-state">
+               <div class="empty-icon">🏀</div>
+               <div class="empty-title">No games logged yet</div>
+               <div class="empty-text">Log your first game, or load a few sample games to see the charts.</div>
+               <div class="empty-actions">
+                 <button type="button" class="btn-primary btn-sm" data-empty-action="add">Log first game</button>
+                 <button type="button" class="btn-secondary btn-sm" data-empty-action="sample">Load sample data</button>
+               </div>
+             </div>`;
         return;
       }
 
-      gamesTableBody.innerHTML = filtered.map(g => {
+      gamesList.innerHTML = filtered.map(g => {
         const is3PO = Boolean((g.crew.u2 || "").trim());
         const crewHtml = [
           renderCrewPill("CC", g.crew.cc, "crew-cc", me),
@@ -2322,45 +2672,56 @@
         ].filter(Boolean).join("");
 
         const hasScore = g.homeScore !== "" && g.awayScore !== "";
-        const scoreHtml = hasScore
-          ? `<div class="sub-meta">Final: <strong>${escapeHtml(g.homeScore)} - ${escapeHtml(g.awayScore)}</strong></div>`
-          : "";
+        const dateParts = String(g.date || "").split("-");
+        const dayLabel = dateParts.length === 3 ? dateParts[2] : (g.date || "—");
+        const monLabel = dateParts.length === 3 && Number(dateParts[1]) >= 1 && Number(dateParts[1]) <= 12
+          ? MONTH_NAMES[Number(dateParts[1]) - 1]
+          : (dateParts[1] || "");
+        const yearLabel = dateParts.length === 3 ? dateParts[0] : "";
 
-        const detailParts = [];
-        if (g.venue) detailParts.push(`📍 ${escapeHtml(g.venue)}`);
+        const metaParts = [];
+        if (g.venue) metaParts.push(`<span class="meta-text">📍 ${escapeHtml(g.venue)}</span>`);
         if (g.fee !== "" && !isNaN(Number(g.fee))) {
           const badgeCls = g.paid ? "badge-paid" : "badge-unpaid";
           const statusLabel = g.paid ? "Paid" : "Unpaid";
-          detailParts.push(
-            `<button type="button" class="badge ${badgeCls}" style="cursor:pointer" data-action="toggle-paid" data-id="${escapeHtml(g.id)}" title="Click to toggle paid status">${formatNum(Number(g.fee))} · ${statusLabel}</button>`
+          metaParts.push(
+            `<button type="button" class="badge ${badgeCls}" data-action="toggle-paid" data-id="${escapeHtml(g.id)}" title="Click to toggle paid status">${formatNum(Number(g.fee))} · ${statusLabel}</button>`
           );
         }
-        if (g.notes) detailParts.push(`<div class="sub-meta" title="${escapeHtml(g.notes)}">📝 ${escapeHtml(truncate(g.notes, 45))}</div>`);
 
         return `
-          <tr>
-            <td>
-              <strong>${escapeHtml(g.date)}</strong>
-              ${g.time ? `<div class="sub-meta">${escapeHtml(g.time)}</div>` : ""}
-            </td>
-            <td class="teams-cell">
-              ${escapeHtml(g.homeTeam)} <span class="vs-muted">vs</span> ${escapeHtml(g.awayTeam)}
-              ${scoreHtml}
-            </td>
-            <td>
-              <span class="badge badge-cat">${escapeHtml(g.category)}</span>
-              <span class="badge badge-mech">${is3PO ? "3PO" : "2PO"}</span>
-            </td>
-            <td><div class="crew-list">${crewHtml}</div></td>
-            <td>${detailParts.length ? detailParts.join(" ") : `<span class="sub-meta">—</span>`}</td>
-            <td>
-              <div class="row-actions">
-                <button type="button" class="btn-secondary btn-sm" data-action="edit" data-id="${escapeHtml(g.id)}">Edit</button>
-                <button type="button" class="btn-secondary btn-sm" data-action="duplicate" data-id="${escapeHtml(g.id)}">Clone</button>
-                <button type="button" class="btn-danger btn-sm" data-action="delete" data-id="${escapeHtml(g.id)}">Del</button>
+          <article class="game-card">
+            <div class="game-date" aria-label="${escapeHtml(g.date)}">
+              <span class="gday">${escapeHtml(dayLabel)}</span>
+              <span class="gmon">${escapeHtml(monLabel)}</span>
+              ${yearLabel ? `<span class="gyear">${escapeHtml(yearLabel)}</span>` : ""}
+            </div>
+            <div class="game-main">
+              <div class="game-tags">
+                <span class="badge badge-cat">${escapeHtml(g.category || "Uncategorized")}</span>
+                <span class="badge badge-mech">${is3PO ? "3PO" : "2PO"}</span>
+                ${hasScore ? `<span class="score-chip">${escapeHtml(g.homeScore)} – ${escapeHtml(g.awayScore)}</span>` : ""}
+                ${g.time ? `<span class="game-time">${escapeHtml(g.time)}</span>` : ""}
               </div>
-            </td>
-          </tr>
+              <div class="teams">
+                ${escapeHtml(g.homeTeam)} <span class="vs-muted">vs</span> ${escapeHtml(g.awayTeam)}
+              </div>
+              ${crewHtml ? `<div class="crew-list">${crewHtml}</div>` : ""}
+              ${metaParts.length ? `<div class="game-meta">${metaParts.join("")}</div>` : ""}
+              ${g.notes ? `<div class="notes-line" title="${escapeHtml(g.notes)}">📝 ${escapeHtml(truncate(g.notes, 90))}</div>` : ""}
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn-icon edit" data-action="edit" data-id="${escapeHtml(g.id)}" title="Edit game" aria-label="Edit game">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              <button type="button" class="btn-icon" data-action="duplicate" data-id="${escapeHtml(g.id)}" title="Clone game" aria-label="Clone game">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+              <button type="button" class="btn-icon danger" data-action="delete" data-id="${escapeHtml(g.id)}" title="Delete game" aria-label="Delete game">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+              </button>
+            </div>
+          </article>
         `;
       }).join("");
     }
@@ -2560,7 +2921,9 @@
       games = [...games, ...samples];
       saveGames();
       render();
+      showToast("Sample games added");
     }
+  
   </script>
 </body>
 </html>
