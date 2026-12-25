@@ -753,6 +753,64 @@
     .badge-unpaid { background: var(--warn-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.38); cursor: pointer; min-height: 26px; }
     .badge-paid:hover, .badge-unpaid:hover { filter: brightness(1.15); }
 
+    /* ---------- Unpaid fees widget ---------- */
+    .unpaid-card { margin-bottom: 1rem; border-color: rgba(245, 158, 11, 0.32); }
+    .unpaid-total {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fbbf24;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .unpaid-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .unpaid-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .unpaid-date {
+      flex-shrink: 0;
+      width: 42px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.15;
+    }
+    .unpaid-date b { display: block; font-size: 1rem; color: var(--text); }
+    .unpaid-info { flex: 1; min-width: 0; }
+    .unpaid-teams { font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .unpaid-meta { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .unpaid-amt {
+      flex-shrink: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fbbf24;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .btn-mark-paid {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: var(--success-soft);
+      color: #4ade80;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mark-paid:hover { filter: brightness(1.15); }
+    .btn-mark-paid:active { transform: scale(0.97); }
+    @media (max-width: 420px) {
+      .unpaid-date { display: none; }
+    }
+
     .empty-state {
       text-align: center;
       padding: 2.2rem 1rem 2rem;
@@ -987,6 +1045,20 @@
           <div class="stat-top"><span class="stat-ico">$</span><span class="stat-label">Revenue</span></div>
           <div class="stat-value" id="statFees">—</div>
           <div class="stat-sub" id="statFeesSub">Optional fee tracking</div>
+        </div>
+      </section>
+
+      <section id="unpaidCard" class="card unpaid-card hidden" aria-label="Unpaid fees">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">💸 Unpaid Fees</h2>
+            <div class="sub-meta" id="unpaidSub">0 games waiting for payment</div>
+          </div>
+          <div class="unpaid-total" id="unpaidTotal">0</div>
+        </div>
+        <div id="unpaidList" class="unpaid-list"></div>
+        <div class="unpaid-foot">
+          <button type="button" id="viewUnpaidBtn" class="btn-secondary btn-sm">Open in game log</button>
         </div>
       </section>
 
@@ -1415,6 +1487,11 @@
     const statU2Sub = document.getElementById("statU2Sub");
     const statFees = document.getElementById("statFees");
     const statFeesSub = document.getElementById("statFeesSub");
+    const unpaidCard = document.getElementById("unpaidCard");
+    const unpaidList = document.getElementById("unpaidList");
+    const unpaidTotal = document.getElementById("unpaidTotal");
+    const unpaidSub = document.getElementById("unpaidSub");
+    const viewUnpaidBtn = document.getElementById("viewUnpaidBtn");
 
     myNameInput.value = myName;
     setDefaultDate();
@@ -1475,6 +1552,21 @@
       if (action === "duplicate") duplicateGame(id);
       if (action === "delete") deleteGame(id);
       if (action === "toggle-paid") togglePaid(id);
+    });
+
+    unpaidList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='mark-paid']");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      togglePaid(id);
+      showToast("Marked as paid");
+    });
+
+    viewUnpaidBtn.addEventListener("click", () => {
+      filterFeeStatus.value = "unpaid";
+      renderAnalytics();
+      renderTable();
+      showTab("games");
     });
 
     myNameInput.addEventListener("input", () => {
@@ -1940,8 +2032,47 @@
       fixPlaceholderBtn.classList.toggle("hidden", !hasPlaceholderInGames(games));
       populateFiltersAndSuggestions();
       renderTopStats();
+      renderUnpaid();
       renderAnalytics();
       renderTable();
+    }
+
+    function renderUnpaid() {
+      const unpaid = getSeasonScopedGames()
+        .filter(g => g.fee !== "" && !isNaN(Number(g.fee)) && !g.paid)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      if (!unpaid.length) {
+        unpaidCard.classList.add("hidden");
+        unpaidList.innerHTML = "";
+        return;
+      }
+
+      unpaidCard.classList.remove("hidden");
+      let total = 0;
+      unpaidList.innerHTML = unpaid.map(g => {
+        const val = Number(g.fee);
+        total += val;
+        const parts = String(g.date || "").split("-");
+        const d = parts.length === 3 ? parts[2] : "";
+        const m = parts.length === 3 && Number(parts[1]) >= 1 && Number(parts[1]) <= 12
+          ? MONTH_NAMES[Number(parts[1]) - 1].slice(0, 3)
+          : (parts[1] || "");
+        const metaBits = [g.category, g.venue].filter(Boolean);
+        return `
+          <div class="unpaid-item">
+            <div class="unpaid-date"><b>${escapeHtml(d)}</b>${escapeHtml(m)}</div>
+            <div class="unpaid-info">
+              <div class="unpaid-teams">${escapeHtml(g.homeTeam)} <span class="vs-muted">vs</span> ${escapeHtml(g.awayTeam)}</div>
+              ${metaBits.length ? `<div class="unpaid-meta">${escapeHtml(metaBits.join(" · "))}</div>` : ""}
+            </div>
+            <div class="unpaid-amt">${formatNum(val)}</div>
+            <button type="button" class="btn-mark-paid" data-action="mark-paid" data-id="${escapeHtml(g.id)}" aria-label="Mark as paid">Mark paid</button>
+          </div>
+        `;
+      }).join("");
+      unpaidTotal.textContent = formatNum(total);
+      unpaidSub.textContent = `${unpaid.length} ${unpaid.length === 1 ? "game" : "games"} waiting for payment`;
     }
 
     function populateFiltersAndSuggestions() {
